@@ -195,6 +195,7 @@ const AddEntryForm = ({onSubmit, diagnoses}: Props)=> {
                     label="Diagnosis Codes"
                     multiple
                     value={diagnosisCodes}
+                    renderValue={(selected) => selected.join(", ")}
                     input={<OutlinedInput label="Name" />}
                     onChange={handleDiagnosisCodeSelection}
                     fullWidth
@@ -202,7 +203,7 @@ const AddEntryForm = ({onSubmit, diagnoses}: Props)=> {
                     {diagnoses.map(entry => (
                         <MenuItem 
                             key={entry.name}
-                            value={`${entry.code} - ${entry.name}`}
+                            value={entry.code}
                         >
                             {`${entry.code} - ${entry.name}`}
                         </MenuItem>
