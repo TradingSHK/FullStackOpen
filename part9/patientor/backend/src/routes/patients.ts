@@ -1,7 +1,7 @@
 import express, { type Request, type Response } from 'express';
-import type { NewPatient, NonSSNPatient, Patient } from '../../../../../patientor/backend/src/types.ts';
+import type { NewPatient, NonSSNPatient, Patient } from '../types.ts';
 import patientService from '../services/patientService.ts';
-import { errorMiddleware, newPatientParser } from '../../../../../patientor/backend/src/middleware.ts';
+import { errorMiddleware, newPatientParser } from '../middleware.ts';
 
 const router = express.Router();
 
@@ -23,6 +23,11 @@ router.post("/", newPatientParser, (req: Request<unknown, unknown, NewPatient>, 
     const addedEntry = patientService.addPatient(req.body);
     res.json(addedEntry);
 });
+
+router.post("/:id/entries", (req,res) => {
+    const addedEntry = patientService.addEntry(req.params.id, req.body);
+    res.json(addedEntry);
+})
 
 router.use(errorMiddleware);
 

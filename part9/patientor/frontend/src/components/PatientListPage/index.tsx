@@ -3,12 +3,12 @@ import { Box, Table, Button, TableHead, Typography, TableCell, TableRow, TableBo
 import axios from 'axios';
 import { Link } from "react-router-dom";
 
-import { PatientFormValues, Patient } from "../../../../../../patientor/frontend/src/types";
-import AddPatientModal from "../../../../../../patientor/frontend/src/components/AddPatientModal";
+import { PatientFormValues, Patient } from "../../types";
+import AddPatientModal from "../../components/AddPatientModal";
 
-import HealthRatingBar from "../../../../../../patientor/frontend/src/components/HealthRatingBar";
+import HealthRatingBar from "../../components/HealthRatingBar";
 
-import patientService from "../../../../../../patientor/frontend/src/services/patients";
+import patientService from "../../services/patients";
 
 interface Props {
   patients : Patient[]
