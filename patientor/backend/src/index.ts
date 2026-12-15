@@ -1,8 +1,10 @@
 import express from 'express';
+import cors from 'cors';
 import diagnosesRouter from './routes/diagnosis.ts';
 import patientRouter from './routes/patients.ts';
 
 const app = express();
+app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
 
 const PORT = 3001;
