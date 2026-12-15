@@ -6,14 +6,7 @@ export interface Diagnosis {
     latin?: string;
 }
 
-const HealthCheckRating = {
-  Healthy: 0,
-  LowRisk: 1,
-  HighRisk: 2,
-  CriticalRisk: 3,
-} as const;
-
-type HealthCheckRating = typeof HealthCheckRating[keyof typeof HealthCheckRating]
+type HealthCheckRating = 0 | 1 | 2 | 3;
 
 export interface BaseEntry {
   id: string;

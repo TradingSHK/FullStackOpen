@@ -39,7 +39,7 @@ const addEntry = (patientId: string, entry: NewEntry) => {
     };
     patient.entries.push(newEntry);
     return newEntry;
-}
+};
 
 export default {
     getPatients,

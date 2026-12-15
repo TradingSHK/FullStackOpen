@@ -128,6 +128,11 @@ useEffect(() => {
           <ul>
             <li>{entry.description}</li>
             <li>diagnosed by: {entry.specialist}</li>
+            {entry.diagnosisCodes?.map(code => (
+              <li key={code}>
+                {diagnosisDetails[code] ? `${code}: ${diagnosisDetails[code]}` : code}
+              </li>
+            ))}
           </ul>
         </>
       ))}
