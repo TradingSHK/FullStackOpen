@@ -8,7 +8,7 @@ import { Patient } from "./types";
 
 import patientService from "./services/patients";
 import PatientListPage from "./components/PatientListPage";
-import PatientDetailPage from "./components/PatientDetailPage";
+import PatientDetailsPage from "./components/PatientDetailsPage";
 
 const App = () => {
   const [patients, setPatients] = useState<Patient[]>([]);
@@ -36,7 +36,7 @@ const App = () => {
           <Divider sx={{ marginY: 2 }} />
           <Routes>
             <Route path="/" element={<PatientListPage patients={patients} setPatients={setPatients} />} />
-            <Route path="/patients/:id" element={<PatientDetailPage />} />
+            <Route path="/patients/:patientId" element={<PatientDetailsPage />} />
           </Routes>
         </Container>
       </Router>
