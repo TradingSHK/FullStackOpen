@@ -9,6 +9,7 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 import AddEntryForm from "./AddEntryForm";
 import axios from "axios";
 import diagnosisService from '../../services/diagnosis';
+import { Button } from "@mui/material";
 
 const healthCheckColors = {
   0: "green",
@@ -28,6 +29,7 @@ const PatientDetailsPage = () => {
   const [diagnosisDetails, setDiagnosisDetails] =
   useState<Dictionary<string>>({});
   const [diagnoses, setDiagnoses] = useState<Diagnosis[]>([])
+  const [showAddEntryForm, setShowAddEntryForm] = useState(false);
 
 useEffect(() => {
   if (!patientId) {
@@ -85,7 +87,7 @@ useEffect(() => {
       case "HealthCheck":
         return <p>{entry.date} <MedicationIcon/> <FavoriteIcon sx={{ color: healthCheckColors[entry.healthCheckRating] }}/></p>
       case "Hospital":
-        return <p>{entry.date} <LocalHospitalIcon/></p>
+        return <p>{entry.date} <LocalHospitalIcon/> Discharge: {entry.discharge.date} - {entry.discharge.criteria}</p>
       case "OccupationalHealthcare":
         return <p>{entry.date} <WorkIcon/> {entry.employerName}</p>
       default:
@@ -99,6 +101,7 @@ useEffect(() => {
       setPatient(current =>
         current ? { ...current, entries: [...current.entries, entry] } : current
       );
+      setShowAddEntryForm(false);
     } catch (e: unknown) {
       if (axios.isAxiosError(e)) {
         if (e?.response?.data && typeof e?.response?.data === "string") {
@@ -118,6 +121,7 @@ useEffect(() => {
   return (
     <div>
       <h1>{patient.name}</h1>
+      <p>SSN: {patient.ssn}</p>
       <p>Gender: {patient.gender}</p>
       <p>Occupation: {patient.occupation}</p>
       <p>date of birth: {patient.dateOfBirth}</p>
@@ -136,7 +140,15 @@ useEffect(() => {
           </ul>
         </>
       ))}
-      <AddEntryForm onSubmit={submitNewEntry} diagnoses={diagnoses}/>
+      <Button
+        variant="contained"
+        onClick={() => setShowAddEntryForm(showing => !showing)}
+      >
+        {showAddEntryForm ? "Close Entry Form" : "Add New Entry"}
+      </Button>
+      {showAddEntryForm && (
+        <AddEntryForm onSubmit={submitNewEntry} diagnoses={diagnoses}/>
+      )}
     </div>
   );
 };

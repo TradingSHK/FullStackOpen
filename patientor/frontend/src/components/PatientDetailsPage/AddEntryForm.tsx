@@ -115,13 +115,14 @@ const AddEntryForm = ({onSubmit, diagnoses}: Props)=> {
                     <MenuItem value={"OccupationalHealthcare"}>Occupational Healthcare</MenuItem>
                     <MenuItem value={"Hospital"}>Hospital</MenuItem>
                 </Select>
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                    <DatePicker value={dayjs(date)} onChange={(target) => {
-                        if (target) {
-                            setDate(target.toDate());
-                        }
-                    }}/>
-                </LocalizationProvider>
+                <TextField
+                    label="Date"
+                    type="date"
+                    value={dayjs(date).format("YYYY-MM-DD")}
+                    onChange={({ target }) => setDate(dayjs(target.value).toDate())}
+                    slotProps={{ inputLabel: { shrink: true } }}
+                    fullWidth
+                />
                 <TextField
                     label="Description"
                     fullWidth
